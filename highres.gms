@@ -193,7 +193,7 @@ $IF "%storage%" == ON $INCLUDE %codefolderpath%/highres_storage_setup.gms
 * before the update is run -> sensitivity data must be imported here
 
 
-$IF "%sensitivity%" == ON $INCLUDE %datafolderpath%/sensitivity_%sense_run%.dd
+$IF "%sensitivity%" == ON $INCLUDE %datafolderpath%/%psys_scen%_sensitivity.dd
 
 * if no RPS set just do an optimal run
 
