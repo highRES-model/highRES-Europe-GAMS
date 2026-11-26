@@ -430,6 +430,8 @@ var_tot_pcap_z.UP(z,g)$(gen_lim_pcap_z(z,g,'UP'))=gen_lim_pcap_z(z,g,'UP');
 var_tot_pcap_z.LO(z,g)$(gen_lim_pcap_z(z,g,'LO'))=gen_lim_pcap_z(z,g,'LO');
 var_tot_pcap_z.FX(z,g)$(gen_lim_pcap_z(z,g,'FX'))=gen_lim_pcap_z(z,g,'FX');
 
+var_new_pcap_z.FX(z,gen_sunset) = 0;
+
 
 var_exist_vre_pcap_r.UP(z,vre,r)$(gen_exist_pcap_r(vre,z,r,"UP"))=gen_exist_pcap_r(vre,z,r,"UP");
 var_exist_vre_pcap_r.LO(z,vre,r)$(gen_exist_pcap_r(vre,z,r,"LO"))=gen_exist_pcap_r(vre,z,r,"LO");

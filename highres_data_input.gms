@@ -29,6 +29,7 @@ alias(z,z_alias);
 set g;
 set non_vre(g);
 set vre(g);
+set gen_sunset(g);
 set trans;
 
 parameter gen_capex(g);
