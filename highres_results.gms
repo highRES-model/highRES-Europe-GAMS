@@ -2,11 +2,12 @@
 
 $ifThen.a "%UC%" == ON
 
-parameter o_gen_f_provision(h,non_vre);
+parameter o_gen_f_provision(h,g);
 parameter o_store_f_provision(h,s);
-parameter o_gen_res_provision(h,non_vre);
+parameter o_gen_res_provision(h,g);
 parameter o_store_res_provision(h,s);
-parameter o_gen_quick_res_provision(h,non_vre);
+parameter o_gen_quick_res_provision(h,g);
+parameter o_store_quick_res_provision(h,s);
 
 $ifThen.b "%f_res%" == ON
 
@@ -17,12 +18,13 @@ o_store_f_provision(h,s)=sum(s_lim(z,s)$(store_max_freq(s) > 0. and uc_z(z)),
     var_store_f_res.l(h,z,s));
 $endif.b    
 
-o_gen_res_provision(h,non_vre)=sum(z$(gen_lim(z,non_vre) and
-    gen_max_res(non_vre,"reserve") > 0. and uc_z(z)),var_res.l(h,z,non_vre));
-o_gen_quick_res_provision(h,non_vre)=sum(z$(gen_lim(z,non_vre) and
-    gen_quick(non_vre) and uc_z(z)),var_res_quick.l(h,z,non_vre));
+o_gen_res_provision(h,g)=sum(z$(gen_lim(z,g) and uc_z(z)),var_res.l(h,z,g));
+o_gen_quick_res_provision(h,g)=sum(z$(gen_lim(z,g) and
+    gen_quick(g) and uc_z(z)),var_res_quick.l(h,z,g));
 o_store_res_provision(h,s)=sum(s_lim(z,s)$(store_max_res(s) > 0. and uc_z(z)),
     var_store_res.l(h,z,s));
+o_store_quick_res_provision(h,s)=sum(s_lim(z,s)$(store_max_res(s) > 0. and store_quick(s) and uc_z(z)),
+    var_store_res_quick.l(h,z,s));
 
 $endIf.a
 
@@ -31,8 +33,8 @@ $ifthen "%EV%" == ON
 parameter total_ev_car_demand(z);
 
 total_ev_car_demand(z)=sum(h,(par_ev_charging(z,h)*par_vehicles(z)*(1-s_EV_flex))/store_eff_in("EV"))+
-                        sum((h,v(s)),par_vehicles(z)*s_EV_flex*par_driving_demand(z,h,s));
-                        
+                        sum((h,v(s)),var_store.l(h,z,s));
+                                           
 $endif
 
 
